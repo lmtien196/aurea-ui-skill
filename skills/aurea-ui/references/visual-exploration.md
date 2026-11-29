@@ -43,6 +43,13 @@ Record the smallest useful set of decisions:
 
 Use [direction controls](visual-direction-controls.md) for expression/motion/density and [visual assets](visual-assets.md) for asset briefs. Written decisions explain the implementation; they do not replace it.
 
+## Prototype the defining interaction
+
+1. Inspect the relevant moment in a live reference when accessible. Describe the visitor's input, the visible response and what they can do next. Mark behavior inferred from stills, video or inaccessible pages. For several references, give each a specific role such as composition, material treatment or navigation. Resolve conflicts using the user's primary task.
+2. If the experience depends on behavior, build the smallest playable slice first. For a spatial exhibition this might be entering a room, moving to one object, opening its label and returning to the same viewpoint. For a dashboard it might be selecting a time range and reading the changed trend. Use existing code and representative content. If the request is visual-only, render the defining composition at two widths instead.
+3. Exercise the slice with its primary inputs and the appropriate touch or keyboard alternative. Observe the result, repair the first broken transition and then expand. If execution is unavailable, report exactly which behavior still needs verification.
+4. Carry one product-specific decision into the finished screen. For an exhibition, the artwork's contour might determine the crop, the negative space for type and the placement of its label. For a dense dashboard the meaningful distinction might be how outliers are annotated. Inspect a real narrow crop and a second content state. Replace any signature treatment that obscures the task.
+
 ## Identity check
 
 Temporarily imagine replacing the logo and product name. If the page still fits many unrelated products, examine whether its content, hero, demonstration or imagery explains this product. Strengthen the most meaningful part. On operational screens, correct data hierarchy and domain-specific actions may be sufficient; familiar controls need not become unusual.
