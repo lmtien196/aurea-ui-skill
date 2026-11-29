@@ -47,6 +47,8 @@ When a website reference shapes an implementation, identify what the visitor act
 
 ## Judgment and completion
 
+Omit decorative accent lines by default, including a colored stripe along the left edge of a card. Use an edge marker only when it communicates a specific distinction visitors need, such as which navigation item is selected. Apply it consistently to that state and make the meaning clear without relying on color alone. During visual review, mentally remove the line. If visitors lose no information about state, grouping or navigation, leave it out.
+
 Make identity through specific content, composition, typography and assets. Treat gradients, cards, bento layouts, oversized type and 3D as choices needing a purpose, not banned styles or proof of modernity. A familiar component can be right for the task. Check whether the interface would remain interchangeable with unrelated products after replacing its name; strengthen product-specific meaning where needed rather than adding decoration.
 
 Preserve brand, functional scope, existing framework conventions and native semantics. Verify branded controls in both closed and open states. Keep motion interruptible, mobile-appropriate and usable with reduced motion. Before finishing, check task clarity, coherent tokens/components, relevant states, responsive behavior, keyboard/focus, image crops and justified performance costs. Fix important observed defects; report unavailable verification precisely.
