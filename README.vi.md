@@ -6,6 +6,14 @@ Bộ skill UI/UX dùng chung cho nhiều AI agent: nghiên cứu, thiết kế, 
 
 ## Khả năng
 
+- Chọn phạm vi rõ: Explore (thử hướng), Build (triển khai), Critique (đánh giá), Polish (chỉnh chi tiết), Simplify (tinh giản), Harden (hoàn thiện trạng thái và khả năng phục hồi).
+- Khi hướng thiết kế còn mở và có công cụ render, dựng hai bố cục đại diện để so sánh desktop/mobile trước khi mở rộng website.
+- Tạo bản sắc từ nội dung và đặc trưng sản phẩm, không áp một phong cách cho mọi ngành.
+
+Tên chế độ là cách diễn đạt yêu cầu, không phải lệnh CLI mới. Ví dụ: “Dùng Aurea UI polish form này, giữ nguyên trường, thứ tự và luồng đặt lịch.” Sửa nhỏ hoặc triển khai thiết kế đã chốt không cần thử hai phương án.
+
+Xem [bộ đề kiểm chứng](docs/BENCHMARK.md) và [kết quả kiểm tra bản nâng cấp tháng 11](docs/UPGRADE-2026-11.md). Kiểm tra cấu trúc skill không chứng minh website đẹp hơn; kiểm thử hành vi và giao diện được ghi riêng.
+
 - Nghiên cứu ví dụ hiện tại khi làm landing page mới hoặc thay đổi lớn về hình ảnh.
 - Chọn typography, palette, layout, mật độ nội dung và mức độ animation.
 - Thiết kế responsive, accessibility, biểu mẫu và trạng thái tương tác.

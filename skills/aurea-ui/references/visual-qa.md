@@ -2,11 +2,13 @@
 
 Use this reference whenever screenshots, a rendered application, an implementation, visual regression, or final UI verification is available.
 
+In read-only Critique mode, the repair steps below become recommendations, not edits. Exercise only authorized inspection; do not change application data to produce evidence without appropriate test scope.
+
 ## Inspect evidence, not intentions
 
 Inspect the actual rendered result rather than assuming source code looks correct. Review the current UI before redesigning it, compare implementation against the intended task and design system, and use screenshots or browser previews at representative widths.
 
-If visual evidence is unavailable, state that the review is source-based and identify what remains unverified.
+If visual evidence is unavailable, name the evidence actually available: source-based when code was inspected, description-based when only a description exists. If neither was supplied, identify the missing evidence. State what remains unverified.
 
 When screenshot details are unreadable, use [reference-image-analysis.md](reference-image-analysis.md). When exercising connected forms, routes, or data states, use [implementation-quality.md](implementation-quality.md).
 
@@ -22,6 +24,8 @@ When screenshot details are unreadable, use [reference-image-analysis.md](refere
 8. Re-render and repeat until no important issue remains.
 
 ## Repeatable browser checks
+
+Use [automated checks](automated-checks.md) to select checks from concrete risks and existing tooling. Record not-run checks honestly. Style heuristics invite design review; they are not automatic failures or a reason to replace an established brand.
 
 For repeatable UI checks, prefer the project's existing test tooling. If none exists and the environment supports it, consider Playwright; it is optional, not a skill dependency. Use the host's available browser tools for focused checks, and keep setup proportional to the task rather than adding a test framework solely for a small visual fix. Cover the primary flow, representative viewport sizes, keyboard interaction, and reduced motion.
 

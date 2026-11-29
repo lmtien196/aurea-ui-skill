@@ -6,6 +6,10 @@ A portable UI/UX skill for AI agents: research, design, visual assets, implement
 
 ## What it helps with
 
+- Choose a focused mode: Explore, Build, Critique, Polish, Simplify, or Harden.
+- Compare two representative rendered compositions for an open visual direction before expanding a site.
+- Translate product content into a distinct visual identity without imposing a style blacklist.
+
 - Research current examples for new marketing pages and major visual redesigns.
 - Choose coherent typography, semantic colors, layout, density, and motion.
 - Design responsive flows, forms, dashboards, states, and accessible interactions.
@@ -45,6 +49,14 @@ For another agent that supports `SKILL.md`, use its documented discovery locatio
 
 ## Example requests
 
+Mode names are natural-language instructions, not standalone CLI commands. Explicit scope wins: a small fix or an approved design does not trigger two design alternatives.
+
+> Use Aurea UI to explore two representative hero compositions for this new site, inspect desktop and mobile, choose the stronger direction, then continue the approved build.
+
+> Use Aurea UI to polish this booking form. Keep its fields, order, business rules, and flow.
+
+> Use Aurea UI to critique this dashboard without changing code. Rank observed issues and distinguish anything unverified.
+
 > Use the Aurea UI skill to design a contemporary Vietnamese SaaS landing page. Research current references and implement one purposeful product-demo animation.
 
 > Review this long screenshot. Separate observed layout details from assumptions, then implement a responsive version using the existing stack.
@@ -80,6 +92,8 @@ LICENSE-STATUS.md   License scope and third-party boundaries
 ```
 
 Run `node scripts/validate.mjs` with Node.js 20 or later. It uses the standard library only. It validates package structure, local document links, and common portability issues; it does not render a website or prove accessibility, performance, or legal clearance.
+
+For skill behavior, use the [evaluation protocol](docs/BENCHMARK.md). It separates a release smoke test from a repeated, controlled comparison of design quality. See the [November upgrade validation](docs/UPGRADE-2026-11.md) for the actual tests and limits of this revision.
 
 ## Status and contribution
 

@@ -10,6 +10,17 @@ The maintainer states that the original skill, previously named UI UX Tien and n
 
 The new references are independently drafted syntheses, not a redistribution of those skill packages. Attribution does not confer a license or imply endorsement.
 
+## November 2026 comparative review
+
+Reviewed 2026-11-29; these are independently written workflow adaptations, not vendored source, catalogs, detector rules, hooks, or runtime packages.
+
+- [Anthropic frontend-design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md): subject-grounded visual decisions, content and typography as part of identity.
+- [Impeccable](https://github.com/pbakaus/impeccable): focused steering/review modes and representative visual iteration. Aurea does not install its commands or live-edit runtime.
+- [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill): scoped retrieval and verification of catalog fit. Aurea's catalog integration remains optional.
+- [Vercel Agent Skills](https://github.com/vercel-labs/agent-skills): concrete technical checks separated from visual judgment.
+
+The sources motivated choices, not a claim of comparative performance. See [evaluation protocol](docs/BENCHMARK.md) for how to test future quality claims.
+
 ## Technical references
 
 - [Motion scroll animations](https://motion.dev/docs/react-scroll-animations)

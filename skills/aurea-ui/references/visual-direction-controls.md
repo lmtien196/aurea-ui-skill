@@ -16,7 +16,7 @@ Example design read: “An editorial product launch: medium layout expression, m
 
 ## Make expression concrete
 
-Before choosing a hero, consider two plausible compositions based on the available content: product demonstration first, editorial split, full-bleed media with readable copy, typographic manifesto, or an interactive workspace preview. Choose by message, asset quality, reading order, and responsive behavior. Do not randomize layouts to manufacture originality.
+For an open direction where the user has not requested a single concept, consider two plausible hero compositions based on available content: product demonstration first, editorial split, full-bleed media with readable copy, typographic manifesto, or an interactive workspace preview. Follow [visual exploration](visual-exploration.md) for representative rendering and selection. For a supplied or explicitly single direction, refine that composition. Choose by message, asset quality, reading order, and responsive behavior; avoid randomizing layouts to manufacture originality.
 
 Vary section composition by narrative role: explain with a sequence, compare with aligned rows, prove with real output, and invite action with a concise CTA. Avoid repeating the same text-left/image-right section merely because it is convenient. Repetition is appropriate for comparable items such as product plans or results.
 

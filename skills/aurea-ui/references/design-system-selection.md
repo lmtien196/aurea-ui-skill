@@ -5,7 +5,7 @@ Use when selecting fonts, palettes, visual style, or when multiple pages must sh
 ## Selection procedure
 
 1. Extract constraints: product task, brand, target languages, light/dark requirements, content density, accessibility, and available assets.
-2. Compare two or three viable directions across typography, palette, composition, and motion. State one reason to accept or reject each. A product category suggests questions, not a fixed color or font.
+2. For an open direction, shortlist viable typography, palette, composition, and motion choices. State a reason to accept or reject each. A product category suggests questions, not a fixed color or font. This shortlist feeds the [representative visual comparison](visual-exploration.md); it does not replace rendering. For an approved direction or established-brand extension, reuse the chosen system and compare only unresolved choices.
 3. For typography, verify actual font source, license, available weights, glyph coverage, and loading cost. Test real headings and labels, especially Vietnamese accents and mixed scripts when relevant.
 4. For palettes, map colors to semantic roles before applying them. Check actual foreground/background pairs, focus, disabled/selected states, chart distinction, and any requested themes.
 5. Select the coherent direction and express it in the project's tokens and reusable components. Mark unverified font/license or contrast claims honestly.

@@ -2,6 +2,8 @@
 
 Use this reference for major redesigns, new products, new visual directions, landing pages, or briefs described as modern, premium, expressive, editorial, playful, cinematic, polished, or distinctive.
 
+Apply the scope from [work modes](work-modes.md): an approved design goes to implementation, and a detail-polish request stays within its existing concept. When a new direction is open, follow [visual exploration](visual-exploration.md) to turn researched concepts into a small rendered comparison before expanding the selected direction. A written shortlist is not that comparison.
+
 ## Research is a design tool, not a mood-board ritual
 
 Do not browse first and think later. Frame the product problem before looking for references. Research should reduce uncertainty, expose proven patterns, and widen the visual vocabulary without replacing product judgment.

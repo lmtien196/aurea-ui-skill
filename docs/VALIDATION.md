@@ -12,6 +12,8 @@ This checks entrypoint fields, required files, local Markdown links, balanced co
 
 ## Manual scenarios
 
+For the repeatable comparison fixtures and reporting rules, see [BENCHMARK.md](BENCHMARK.md). The [November 2026 run record](UPGRADE-2026-11.md) distinguishes planning smoke tests, rendered prototype checks, and work not executed.
+
 These are evaluation prompts and acceptance criteria, not claimed completed demos.
 
 | Scenario | Request | Expected evidence |
