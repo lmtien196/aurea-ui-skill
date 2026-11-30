@@ -47,6 +47,10 @@ When a website reference shapes an implementation, identify what the visitor act
 
 ## Focused references
 
+For a live Three.js scene, automatically read the installed specialist that matches the observed problem. Use `threejs-lighting` for environment reflections, light placement, shadow coverage or contact. Use `threejs-materials` for surface response, texture mapping, color space, glass transmission or transparency ordering. Check the project's Three.js version and isolate the cause: compare a known material under the existing rig, or the suspect material under neutral lighting. A dark metal object alone does not establish which helper is needed.
+
+When both the rig and surfaces need work, set the light with a reference material first, then tune each surface under that fixed rig. Compare the same camera and exposure before and after; check a second angle and the target device when possible. Resolve each helper independently. If unavailable, inspect the project's renderer, lights and materials directly. For a standalone product film, use the [design.how guide](references/design-how.md). DOM effects and technical drawings follow their own routes below.
+
 When implementing a web effect such as pointer-driven distortion, text reveal or an interactive object, consider the [Canvas UI component registry](references/canvas-ui.md). Select by behavior, framework and renderer. It supplies source to the current implementation lead and introduces no additional design or motion review.
 
 When the deliverable explains dimensions, construction or layers of a UI component or physical product, follow the [technical drawing workflow](references/visual-assets.md#technical-drawings-and-films). Automatically use the available `dimensional-drawing` skill for the sheet and `dimensional-drawing-motion` when the sheet needs animation. A finished sheet can go straight to motion.
