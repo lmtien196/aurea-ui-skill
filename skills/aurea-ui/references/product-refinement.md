@@ -4,7 +4,7 @@ Read the installed `impeccable` entry point when its outcome matches the brief. 
 
 | Requested outcome | Playbook and verification |
 | --- | --- |
-| Record the design system visible in existing code | `document` for DESIGN.md. Trace documented values to actual tokens, styles and components. Use `extract` when the request includes consolidating reusable implementations. |
+| Record the design system visible in existing code | `document` for DESIGN.md. Trace documented values to actual tokens, styles and components. For implementing shared tokens or primitives from shipped UI, prefer the [design.how guide](design-how.md). Use `extract` as a fallback if the build helper is unavailable. |
 | Improve first-run guidance or empty states | `onboard`. Exercise the path from first visit to first successful action. |
 | Rewrite confusing labels or error messages | `clarify`. Identify what happened and the action the user can take. Apply a supplied exact replacement directly in Aurea. |
 | Prepare a flow for errors, retry, localization and incomplete data | `harden`. Exercise the affected states. A request specifically to stress-test a component with extreme data stays with Emil's `break-ui`. |
