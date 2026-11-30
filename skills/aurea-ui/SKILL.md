@@ -24,6 +24,16 @@ A tiny fix goes straight to its local cause and a focused check. It needs neithe
 
 ## Working sequence
 
+When a brief calls for one of the following tasks, automatically read and apply the named skill's installed entry point to that task. Resolve each helper independently. If unavailable, follow the corresponding Aurea references below.
+
+| Task | Specialist and acceptance check |
+| --- | --- |
+| Compare visual directions | Use `oil-ui` when comparing alternatives. Honor the requested count. For an explicit comparison without a count, use three directions. For internal exploration, use the two compositions in step 2. Compare the same content and primary action at the same viewport so the trade-off is visible. Deliver a comparison page when requested. Fall back to [visual exploration](references/visual-exploration.md). |
+| Review an interface | Use `oil-ui` for UI/UX critique. Tie each material finding to the supplied screenshot or an observed screen, state and viewport. Test a flow before making claims about its behavior. Keep review-only work read-only. Fall back to [visual QA](references/visual-qa.md). |
+| Tune motion in a working interface | Use `oil-motion-effect` for feedback, state changes and transitions such as opening or reversing a drawer. Trigger the real control, inspect intermediate frames, try rapid reversal and check reduced motion. Fall back to [interaction and motion](references/interaction-motion.md). |
+
+For mixed requests, combine helpers only where their tasks apply. An authored cursor demo belongs to Stageshow and a film of a technical sheet follows the drawing workflow below. A fully specified copy edit goes directly to implementation.
+
 When a website reference shapes an implementation, identify what the visitor actually *does* before choosing the layout. For an experience defined by interaction, follow the [reference-to-prototype workflow](references/visual-exploration.md#prototype-the-defining-interaction) before expanding the screen. Reuse a working slice if one exists. A static reference can guide visual decisions while its behavior remains unknown.
 
 1. **Ground the task.** Identify audience, primary action, real content, constraints and success. Inspect existing components, tokens, assets and routes. Prefer product evidence and established patterns over galleries. Label assumptions; ask only when a missing answer materially changes the work.
