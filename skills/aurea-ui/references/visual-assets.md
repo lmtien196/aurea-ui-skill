@@ -23,6 +23,14 @@ For an authored scene, look up `stageshow` in the host's available skills and re
 
 If Stageshow is unavailable, build the illustrative scene with the project's existing components or approved assets and the same acceptance criteria. If visitors must perform the action themselves, implement and test that real interaction. For mixed pages, keep this distinction per component: a walkthrough can illustrate a filter while the dashboard's actual filter must update its data.
 
+## Technical drawings and films
+
+Choose by what the viewer needs to understand. A dimensioned spec sheet, component anatomy or annotated exploded view explains construction. A Stageshow walkthrough demonstrates using a product. A working control belongs in the application. A blueprint aesthetic alone does not call for a technical drawing.
+
+- **Sheet:** Read the installed `dimensional-drawing` skill and apply it to the relevant asset. Use the actual component source, design tokens or documented product measurements. Preserve units and mark unknown dimensions `[TBD]`. Check that callouts match the geometry and variable table.
+- **Film from a sheet:** Read the installed `dimensional-drawing-motion` skill. Reuse the supplied finished sheet, including its geometry, labels and values. When only the subject is supplied, produce the source sheet first using the sheet route above. Inspect the reveal, layer separation and final frame against the sheet. For web placement, use a readable still for reduced motion.
+- **Optional skills:** Resolve each skill independently through the host. If the drawing skill is missing, use existing HTML/SVG tools to produce a sourced, annotated sheet. If the motion skill is missing, use available animation and export tools to animate that sheet in the requested medium. Report any export that could not be verified.
+
 ## Asset brief
 
 Before making or selecting an asset, identify its job and place in the design:

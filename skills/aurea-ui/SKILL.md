@@ -34,6 +34,8 @@ When a website reference shapes an implementation, identify what the visitor act
 
 ## Focused references
 
+When the deliverable explains dimensions, construction or layers of a UI component or physical product, follow the [technical drawing workflow](references/visual-assets.md#technical-drawings-and-films). Automatically use the available `dimensional-drawing` skill for the sheet and `dimensional-drawing-motion` when the sheet needs animation. A finished sheet can go straight to motion.
+
 When a page benefits from showing a product screen or demonstrating a feature, use the [product demo workflow](references/visual-assets.md#product-demos). For an authored demo, automatically read and apply the installed `stageshow` skill to that part of the page when available. The user only needs to invoke Aurea.
 
 | Need | Read |
