@@ -47,6 +47,8 @@ When a website reference shapes an implementation, identify what the visitor act
 
 ## Focused references
 
+For a website whose first viewport uses a looping scene behind live copy or a CTA, follow the [motion hero workflow](references/motion-hero.md). The page-design lead owns its framing and acceptance checks. Choose a scene implementation inside that workflow; a background loop alone does not require a product demo or launch film.
+
 For a live Three.js scene, automatically read the installed specialist that matches the observed problem. Use `threejs-lighting` for environment reflections, light placement, shadow coverage or contact. Use `threejs-materials` for surface response, texture mapping, color space, glass transmission or transparency ordering. Check the project's Three.js version and isolate the cause: compare a known material under the existing rig, or the suspect material under neutral lighting. A dark metal object alone does not establish which helper is needed.
 
 When both the rig and surfaces need work, set the light with a reference material first, then tune each surface under that fixed rig. Compare the same camera and exposure before and after; check a second angle and the target device when possible. Resolve each helper independently. If unavailable, inspect the project's renderer, lights and materials directly. For a standalone product film, use the [design.how guide](references/design-how.md). DOM effects and technical drawings follow their own routes below.
