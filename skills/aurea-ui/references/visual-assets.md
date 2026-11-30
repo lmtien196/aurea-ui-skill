@@ -15,6 +15,14 @@ Use for hero imagery, illustrations, product visuals, icons, image mockups, and 
 
 Interpret ambiguous requests using the surrounding task. Clarify only when the choice between an image and working software materially changes the deliverable. Do not satisfy a request for a functioning interface with a screenshot.
 
+## Product demos
+
+First name what a visitor should learn from the scene. For example, a budgeting hero can show a transaction being recategorized and the monthly total updating. Choose a still when the resulting state tells the story on its own. Choose motion when seeing the action cause the result matters. Skip the demo when it adds no product insight.
+
+For an authored scene, look up `stageshow` in the host's available skills and read its entry point before building. Apply its example selection, framing and rehearsal workflow to the scene. Aurea owns the page layout, live calls to action and visual identity. Give Stageshow the product's actual vocabulary, tokens, available space, action and visible outcome. Inspect the result at its final desktop and mobile size and provide a legible reduced-motion frame for an animated scene.
+
+If Stageshow is unavailable, build the illustrative scene with the project's existing components or approved assets and the same acceptance criteria. If visitors must perform the action themselves, implement and test that real interaction. For mixed pages, keep this distinction per component: a walkthrough can illustrate a filter while the dashboard's actual filter must update its data.
+
 ## Asset brief
 
 Before making or selecting an asset, identify its job and place in the design:
