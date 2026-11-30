@@ -4,7 +4,7 @@ Choose from user intent and observable project state. The names describe workflo
 
 | Mode | Preserve | Deliver | Verify |
 | --- | --- | --- | --- |
-| Explore | User goal, factual content, supplied brand constraints | Two small materially different compositions when the direction is open and rendering available; selected direction and concise reason | Real desktop/mobile render, primary message and action, asset fit |
+| Explore | User goal, factual content, supplied brand constraints | Two materially different compositions for an open build brief when rendering is available (explicit comparisons follow the requested count); selected direction and concise reason | Real desktop/mobile render, primary message and action, asset fit |
 | Build | Approved direction, framework, tokens and working flows | Requested working page/component and relevant states | Primary path, responsive layout and relevant regressions |
 | Critique | Current source and behavior | Ranked findings with location, evidence, impact, smallest fix and verification action | Separate observed defects, inferences and unknowns |
 | Polish | Concept, content, fields, order, business rules and navigation | Focused type/spacing/alignment/surface refinements | Same content/state/viewport before and after; preserved behavior |
