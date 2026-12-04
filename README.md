@@ -30,6 +30,16 @@ npx --yes --allow-remote=root https://codeload.github.com/lmtien196/aurea-ui-ski
 
 This installs Aurea and 38 companion skills for your user, including Stageshow, dimensional drawing, Oil, Emil, Taste, Impeccable, design.how and the two Three.js specialists. It checks both the shared agent and Codex personal skill directories, preserves existing installations, and places missing skills in `~/.agents/skills`. If interrupted, run the same command again. Start a new Codex chat and invoke `$aurea-ui`. Libraries such as Astryx and Canvas UI are selected per project.
 
+### Update the suite and keep local edits
+
+```sh
+npx --yes --prefer-online --allow-remote=root https://codeload.github.com/lmtien196/aurea-ui-skill/tar.gz/refs/heads/main update
+```
+
+The updater reads Aurea and both Three.js skills from this repository's main branch, GitHub companions from their upstream default branches, and design.how archives from its SHA-256 discovery index. It also installs missing suite members. It fingerprints whole skill trees, including scripts and references. An added, changed or deleted file preserves the entire local skill for manual reconciliation. Legacy installs are adopted only when they match a recognized original tree or the current source. Duplicate installations are preserved. Open a new Codex chat after updating.
+
+If an interruption leaves the empty `.aurea-installer.lock` directory, confirm the previous process has exited before removing the lock and retrying. If a skill and its `.aurea-previous` backup both exist, compare them before cleanup.
+
 ## Install manually
 
 Download or clone this repository. Copy the complete `skills/aurea-ui` directory into your agent's supported skills directory. Keep `SKILL.md`, `references`, and `agents` together. Back up an existing installation before replacing it.

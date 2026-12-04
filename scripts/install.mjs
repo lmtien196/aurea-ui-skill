@@ -6,10 +6,14 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 
+import { deploy, exists, inspect } from './skill-state.mjs';
+
 const root = fileURLToPath(new URL('../', import.meta.url));
 const args = process.argv.slice(2);
+const update = args[0] === 'update';
+if (update) args.shift();
 if (args.length && (args.length !== 2 || args[0] !== '--skills-dir' || !args[1])) {
-  throw new Error('Usage: aurea-install [--skills-dir directory]');
+  throw new Error('Usage: aurea-install [update] [--skills-dir directory]');
 }
 const target = args.length ? path.resolve(args[1]) : path.join(os.homedir(), '.agents', 'skills');
 const roots = args.length ? [target] : [target, path.join(process.env.CODEX_HOME || path.join(os.homedir(), '.codex'), 'skills')];
@@ -27,22 +31,34 @@ const groups = [
   ...Object.keys(designHow).map(name => ({ archive: name, files: { [name]: '.' } })),
 ];
 
-function installed(name) {
-  return roots.some(dir => fs.statSync(path.join(dir, name, 'SKILL.md'), {throwIfNoEntry: false})?.isFile());
+const registry = 'https://design.how/.well-known/agent-skills/';
+let index;
+async function latestArchive(name) {
+  if (!index) {
+    const response = await fetch(registry + 'index.json');
+    if (!response.ok) throw new Error('design.how index HTTP ' + response.status);
+    index = (await response.json()).skills;
+  }
+  const entry = index.find(item => item.name === name && item.type === 'archive');
+  if (!entry || !/^sha256:[a-f0-9]{64}$/.test(entry.digest)) throw new Error('Missing trusted archive digest for ' + name);
+  const url = new URL(entry.url, registry);
+  if (url.origin !== new URL(registry).origin) throw new Error('Unexpected archive origin');
+  return {url, digest: entry.digest.slice(7)};
 }
 
-async function source(group, dir, missing) {
+async function source(group, dir, pending) {
   if (group.repo) {
     const git = args => execFileSync('git', ['-C', dir, ...args], {stdio: 'inherit'});
     git(['init', '-q']);
-    git(['fetch', '-q', '--depth=1', 'https://github.com/' + group.repo + '.git', group.rev]);
-    git(['checkout', '-q', 'FETCH_HEAD', '--', ...missing.map(([, relative]) => relative)]);
+    git(['fetch', '-q', '--depth=1', 'https://github.com/' + group.repo + '.git', update ? 'HEAD' : group.rev]);
+    git(['checkout', '-q', 'FETCH_HEAD', '--', ...pending.map(item => item.relative)]);
   } else if (group.archive) {
     const name = group.archive;
-    const response = await fetch('https://design.how/.well-known/agent-skills/' + name + '.tar.gz');
+    const {url, digest} = update ? await latestArchive(name) : {url: registry + name + '.tar.gz', digest: designHow[name]};
+    const response = await fetch(url);
     if (!response.ok) throw new Error(name + ' HTTP ' + response.status);
     const bytes = Buffer.from(await response.arrayBuffer());
-    if (createHash('sha256').update(bytes).digest('hex') !== designHow[name]) throw new Error(name + ' archive checksum changed');
+    if (createHash('sha256').update(bytes).digest('hex') !== digest) throw new Error(name + ' archive checksum changed');
     execFileSync('tar', ['-xz', '-C', dir, '-f', '-'], {input: bytes});
   } else {
     return root;
@@ -50,38 +66,51 @@ async function source(group, dir, missing) {
   return dir;
 }
 
+const legacy = JSON.parse(fs.readFileSync(new URL('legacy-baselines.json', import.meta.url)));
+const counts = new Map();
+function report(status, name, detail) {
+  counts.set(status, (counts.get(status) || 0) + 1);
+  console.log(status + ' ' + name + (detail ? ' (' + detail + ')' : ''));
+}
+
 async function install() {
   fs.mkdirSync(target, {recursive: true});
-  let added = 0, skipped = 0;
-  for (const group of groups) {
-    const missing = Object.entries(group.files).filter(([name]) => {
-      if (!installed(name)) return true;
-      console.log('Skip ' + name);
-      skipped++;
-      return false;
-    });
-    if (!missing.length) continue;
-    const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'aurea-src-'));
-    try {
-      const base = await source(group, temp, missing);
-      for (const [name, relative] of missing) {
-        const from = path.join(base, relative);
-        const header = fs.readFileSync(path.join(from, 'SKILL.md'), 'utf8').split(/^---\s*$/m)[1];
-        if (!header?.split(/\r?\n/).some(line => line.trim() === 'name: ' + name)) throw new Error('Unexpected skill identity: ' + name);
-        const stage = fs.mkdtempSync(path.join(target, '.aurea-install-'));
+  const lock = path.join(target, '.aurea-installer.lock');
+  fs.mkdirSync(lock); // Exclusive across install and update processes sharing this target.
+  try {
+    for (const group of groups) {
+      const pending = [];
+      for (const [name, relative] of Object.entries(group.files)) {
+        const matches = roots.map(dir => path.join(dir, name)).filter(dir => exists(dir) || exists(dir + '.aurea-previous'));
+        const dest = matches[0] || path.join(target, name);
+        if (matches.length > 1) { report('preserved', name, 'multiple installations'); continue; }
+        if (exists(dest + '.aurea-previous')) {
+          if (exists(dest)) { report('preserved', name, 'inspect backup at ' + dest + '.aurea-previous'); continue; }
+          fs.renameSync(dest + '.aurea-previous', dest);
+        }
+        if (!update && exists(dest)) { report('skipped', name); continue; }
+        let before;
         try {
-          const ready = path.join(stage, name);
-          fs.cpSync(from, ready, {recursive: true, filter: file => path.basename(file) !== '.git'});
-          if (installed(name)) { skipped++; continue; }
-          const dest = path.join(target, name);
-          if (fs.lstatSync(dest, {throwIfNoEntry: false})) throw new Error('Existing incomplete skill at ' + dest);
-          fs.renameSync(ready, dest);
-          console.log('Installed ' + name);
-          added++;
-        } finally { fs.rmSync(stage, {recursive: true, force: true}); }
+          before = inspect(dest);
+          if (before.digest && !fs.existsSync(path.join(dest, 'SKILL.md'))) throw new Error('incomplete installation');
+        } catch (error) { report('preserved', name, error.message); continue; }
+        if (before.baseline && before.digest !== before.baseline) { report('preserved', name, 'local changes'); continue; }
+        pending.push({name, relative, dest, before});
       }
-    } finally { fs.rmSync(temp, {recursive: true, force: true}); }
-  }
-  console.log('Installed ' + added + ', skipped ' + skipped + '.');
+      if (!pending.length) continue;
+      const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'aurea-src-'));
+      try {
+        const base = await source(group, temp, pending);
+        for (const {name, relative, dest, before} of pending) {
+          const status = deploy(path.join(base, relative), dest, before, legacy[name]);
+          report(status, name, status === 'preserved' ? 'local changes or unrecognized baseline' : '');
+        }
+      } catch (error) {
+        console.error('Failed ' + (group.repo || group.archive || 'Aurea') + ': ' + error.message);
+        process.exitCode = 1;
+      } finally { fs.rmSync(temp, {recursive: true, force: true}); }
+    }
+    console.log([...counts].map(([key, n]) => key + ': ' + n).join(', '));
+  } finally { fs.rmdirSync(lock); }
 }
 install().catch(error => { console.error(error.message); process.exitCode = 1; });

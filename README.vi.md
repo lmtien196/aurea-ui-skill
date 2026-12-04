@@ -36,6 +36,18 @@ npx --yes --allow-remote=root https://codeload.github.com/lmtien196/aurea-ui-ski
 
 Lệnh cài Aurea cùng 38 skill đồng hành, gồm Stageshow, bộ bản vẽ kỹ thuật, Oil, Emil, Taste, Impeccable, design.how và hai skill Three.js. Trình cài kiểm tra cả thư mục skill cá nhân của Codex và thư mục dùng chung, giữ nguyên skill đã có và thêm skill còn thiếu vào `~/.agents/skills`. Nếu bị ngắt giữa chừng, chạy lại cùng lệnh. Sau đó mở chat Codex mới và gọi `$aurea-ui` ở bất kỳ workspace nào. Các thư viện như Astryx và Canvas UI được chọn riêng cho từng dự án.
 
+### Cập nhật cả bộ và giữ chỉnh sửa cá nhân
+
+```sh
+npx --yes --prefer-online --allow-remote=root https://codeload.github.com/lmtien196/aurea-ui-skill/tar.gz/refs/heads/main update
+```
+
+Chạy từ bất kỳ workspace nào. Aurea và hai skill Three.js lấy theo nhánh `main` của repo này. Các skill GitHub lấy từ nhánh mặc định của tác giả. Các gói design.how được kiểm tra SHA-256 theo chỉ mục công khai. Lệnh cũng cài bù skill còn thiếu trong danh sách của bộ.
+
+Trình cập nhật đối chiếu toàn bộ thư mục skill, gồm cả script và tài liệu tham chiếu. Nếu bạn thêm, sửa hoặc xóa file, trạng thái `preserved` nghĩa là toàn bộ bản đó được giữ nguyên để bạn tự gộp sau. Với bản cài cũ, trình cập nhật chỉ tiếp quản khi nhận diện được bản gốc hoặc khi nội dung đã khớp hoàn toàn với nguồn mới. Hai bản cùng tên ở hai thư mục cài đặt cũng được giữ nguyên. Mở chat Codex mới để dùng bản vừa cập nhật.
+
+Nếu quá trình bị ngắt và lần sau báo khóa `.aurea-installer.lock` còn tồn tại, hãy xác nhận tiến trình trước đã dừng, xóa **thư mục khóa trống đó** rồi chạy lại. Nếu thấy `.aurea-previous` bên cạnh một skill, giữ bản sao đó để đối chiếu trước khi dọn.
+
 ### Cài thủ công riêng Aurea
 
 Tải hoặc clone repo, rồi chép toàn bộ thư mục `skills/aurea-ui` vào nơi agent hỗ trợ cài skill. Giữ nguyên các thư mục con. Sao lưu bản cũ trước khi thay thế.
