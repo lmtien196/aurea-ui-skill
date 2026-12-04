@@ -1,0 +1,8 @@
+{
+  "name": "aurea-ui-installer",
+  "version": "1.0.0",
+  "private": true,
+  "bin": { "aurea-install": "scripts/install.mjs" },
+  "files": ["scripts/install.mjs", "scripts/design-how-lock.json", "skills/aurea-ui", "companions"],
+  "engines": { "node": ">=20" }
+}

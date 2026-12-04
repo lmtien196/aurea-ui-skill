@@ -20,6 +20,16 @@ A portable UI/UX skill for AI agents: research, design, visual assets, implement
 
 The skill adapts to an existing product's brand and stack. It is a set of agent instructions, not a UI component package, image generator, fullstack template, or guarantee of a particular visual result.
 
+## Set up Codex on a new machine
+
+With Node.js 20+, npm, Git and tar on your PATH, run this once from any directory:
+
+```sh
+npx --yes https://codeload.github.com/lmtien196/aurea-ui-skill/tar.gz/refs/heads/main
+```
+
+This installs Aurea and 38 companion skills for your user, including Stageshow, dimensional drawing, Oil, Emil, Taste, Impeccable, design.how and the two Three.js specialists. It checks both the shared agent and Codex personal skill directories, preserves existing installations, and places missing skills in `~/.agents/skills`. If interrupted, run the same command again. Start a new Codex chat and invoke `$aurea-ui`. Libraries such as Astryx and Canvas UI are selected per project.
+
 ## Install manually
 
 Download or clone this repository. Copy the complete `skills/aurea-ui` directory into your agent's supported skills directory. Keep `SKILL.md`, `references`, and `agents` together. Back up an existing installation before replacing it.

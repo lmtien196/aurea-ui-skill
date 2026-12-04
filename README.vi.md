@@ -26,6 +26,18 @@ Skill giữ ngữ cảnh thương hiệu và framework hiện có. Đây là tà
 
 ## Cài đặt
 
+### Một lệnh cho Codex trên máy mới
+
+Máy cần Node.js 20 trở lên, npm, Git và tar trong PATH. Mở terminal ở thư mục bất kỳ và chạy:
+
+```sh
+npx --yes https://codeload.github.com/lmtien196/aurea-ui-skill/tar.gz/refs/heads/main
+```
+
+Lệnh cài Aurea cùng 38 skill đồng hành, gồm Stageshow, bộ bản vẽ kỹ thuật, Oil, Emil, Taste, Impeccable, design.how và hai skill Three.js. Trình cài kiểm tra cả thư mục skill cá nhân của Codex và thư mục dùng chung, giữ nguyên skill đã có và thêm skill còn thiếu vào `~/.agents/skills`. Nếu bị ngắt giữa chừng, chạy lại cùng lệnh. Sau đó mở chat Codex mới và gọi `$aurea-ui` ở bất kỳ workspace nào. Các thư viện như Astryx và Canvas UI được chọn riêng cho từng dự án.
+
+### Cài thủ công riêng Aurea
+
 Tải hoặc clone repo, rồi chép toàn bộ thư mục `skills/aurea-ui` vào nơi agent hỗ trợ cài skill. Giữ nguyên các thư mục con. Sao lưu bản cũ trước khi thay thế.
 
 ### Theo ứng dụng đang dùng
