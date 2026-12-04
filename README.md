@@ -32,8 +32,16 @@ This installs Aurea and 38 companion skills for your user, including Stageshow, 
 
 ### Update the suite and keep local edits
 
+In PowerShell, run this line. It resolves the latest commit before calling npm so each revision has its own cache key.
+
+```powershell
+npx --yes --allow-remote=root ("https://codeload.github.com/lmtien196/aurea-ui-skill/tar.gz/" + (git ls-remote --exit-code https://github.com/lmtien196/aurea-ui-skill.git refs/heads/main).Split()[0]) update
+```
+
+In Bash or Zsh on macOS/Linux, use the equivalent command.
+
 ```sh
-npx --yes --prefer-online --allow-remote=root https://codeload.github.com/lmtien196/aurea-ui-skill/tar.gz/refs/heads/main update
+npx --yes --allow-remote=root "https://codeload.github.com/lmtien196/aurea-ui-skill/tar.gz/$(git ls-remote --exit-code https://github.com/lmtien196/aurea-ui-skill.git refs/heads/main | cut -f1)" update
 ```
 
 The updater reads Aurea and both Three.js skills from this repository's main branch, GitHub companions from their upstream default branches, and design.how archives from its SHA-256 discovery index. It also installs missing suite members. It fingerprints whole skill trees, including scripts and references. An added, changed or deleted file preserves the entire local skill for manual reconciliation. Legacy installs are adopted only when they match a recognized original tree or the current source. Duplicate installations are preserved. Open a new Codex chat after updating.

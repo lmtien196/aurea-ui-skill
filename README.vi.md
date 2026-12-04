@@ -38,8 +38,16 @@ Lệnh cài Aurea cùng 38 skill đồng hành, gồm Stageshow, bộ bản vẽ
 
 ### Cập nhật cả bộ và giữ chỉnh sửa cá nhân
 
+Trong PowerShell trên Windows, chạy một dòng sau. Lệnh lấy mã commit mới nhất trước khi gọi npm để tránh dùng lại bộ cài cũ trong cache.
+
+```powershell
+npx --yes --allow-remote=root ("https://codeload.github.com/lmtien196/aurea-ui-skill/tar.gz/" + (git ls-remote --exit-code https://github.com/lmtien196/aurea-ui-skill.git refs/heads/main).Split()[0]) update
+```
+
+Trong Bash hoặc Zsh trên macOS/Linux, dùng lệnh tương ứng.
+
 ```sh
-npx --yes --prefer-online --allow-remote=root https://codeload.github.com/lmtien196/aurea-ui-skill/tar.gz/refs/heads/main update
+npx --yes --allow-remote=root "https://codeload.github.com/lmtien196/aurea-ui-skill/tar.gz/$(git ls-remote --exit-code https://github.com/lmtien196/aurea-ui-skill.git refs/heads/main | cut -f1)" update
 ```
 
 Chạy từ bất kỳ workspace nào. Aurea và hai skill Three.js lấy theo nhánh `main` của repo này. Các skill GitHub lấy từ nhánh mặc định của tác giả. Các gói design.how được kiểm tra SHA-256 theo chỉ mục công khai. Lệnh cũng cài bù skill còn thiếu trong danh sách của bộ.
