@@ -25,7 +25,7 @@ The skill adapts to an existing product's brand and stack. It is a set of agent 
 With Node.js 20+, npm, Git and tar on your PATH, run this once from any directory:
 
 ```sh
-npx --yes https://codeload.github.com/lmtien196/aurea-ui-skill/tar.gz/refs/heads/main
+npx --yes --allow-remote=root https://codeload.github.com/lmtien196/aurea-ui-skill/tar.gz/refs/heads/main
 ```
 
 This installs Aurea and 38 companion skills for your user, including Stageshow, dimensional drawing, Oil, Emil, Taste, Impeccable, design.how and the two Three.js specialists. It checks both the shared agent and Codex personal skill directories, preserves existing installations, and places missing skills in `~/.agents/skills`. If interrupted, run the same command again. Start a new Codex chat and invoke `$aurea-ui`. Libraries such as Astryx and Canvas UI are selected per project.
