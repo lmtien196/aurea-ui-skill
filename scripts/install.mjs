@@ -26,6 +26,7 @@ const groups = [
   { repo: 'enesozturk/dimensional-drawing', rev: '5c457437c8c83524308aad3b7443e81adcc13153', files: paths(['dimensional-drawing', 'dimensional-drawing-motion']) },
   { repo: 'oil-oil/oil-ui', rev: 'f0febcebb4cefc11069c53bc895c11cb75960f5d', files: { 'oil-ui': '.', 'oil-motion-effect': 'skills/oil-motion-effect' } },
   { repo: 'emilkowalski/skills', rev: 'cdc447ac47ade70daa931b5134a56f9ba0b26e95', files: paths(emil) },
+  { repo: 'heydamir/unslop', rev: '8091f22aaf303843caf45528541f746b4767e3de', files: paths(['unslop']) },
   { repo: 'Nutlope/hallmark', rev: '04977e15f3dfd6ee4b74c887dac3eb52665d6c92', files: paths(['hallmark']) },
   { repo: 'Leonxlnx/taste-skill', rev: '952435f63acece7d2fcb4b4d3c1786c1c43603e0', files: { 'design-taste-frontend': 'skills/taste-skill' } },
   { repo: 'pbakaus/impeccable', rev: 'e8bb44356318379e054dc61c46b1340060945d4f', files: { impeccable: '.agents/skills/impeccable' } },
