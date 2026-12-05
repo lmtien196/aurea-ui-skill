@@ -17,6 +17,14 @@ Inspect existing scripts, test runner, component library and browser tools. Reus
 | Motion/accessibility | Reduced-motion emulation and actual interaction | Static images cannot prove smoothness, timing or performance on real mobile hardware |
 | Asset and layout instability | Image loading/failure, reserved dimensions, existing performance tooling | Report actual observations/measurements; avoid fabricated performance scores |
 
+## Sample intermediate frames
+
+For each distinct implemented motion taken from a reference, exercise the real control at desktop and mobile widths with normal motion enabled. Use mouse or keyboard on desktop and touch for the mobile equivalent. Note hover-only behavior and any intentional mobile substitutions.
+
+1. Capture the starting state, trigger the interaction, sample during the movement, then verify the settled state and functional outcome. For a fade check opacity strictly between endpoints; for reorder track the same item's position; for a scrubber compare pixels or content at an intermediate drag position. For staged transitions sample each handoff. An animation handle alone cannot confirm visible movement.
+2. For short transitions, collect computed styles or bounding boxes across animation frames, or inspect a short clip or image sequence. Compare with the reference at a comparable input and viewport. An intermediate value can verify interpolation; frame-rate or smoothness claims require separate measurements.
+3. Try rapid repeat or reversal where supported and confirm the latest input wins. With reduced motion enabled, verify the same final content, selection and focus. Report widths, actual inputs, evidence and untested cases; label phone emulation separately from physical-device tests.
+
 ## Small browser-check recipe
 
 Adapt to the project's available browser API; do not assume a particular runner exists.

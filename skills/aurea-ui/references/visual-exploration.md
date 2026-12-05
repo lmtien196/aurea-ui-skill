@@ -49,6 +49,15 @@ Record the smallest useful set of decisions:
 
 Use [direction controls](visual-direction-controls.md) for expression/motion/density and [visual assets](visual-assets.md) for asset briefs. Written decisions explain the implementation; they do not replace it.
 
+## Inspect component motion
+
+Open the public live experience, including its embedded preview if the link opens a gallery. Inventory the distinct interactive component types in the requested page or flow. Group repeated controls with the same behavior; separate variants when their responses differ. Identify which reference features belong in the requested build.
+
+- Exercise one representative per type with the appropriate input: pointer hover, press and release, keyboard focus and activation, touch tap or drag. Inspect selected, unselected and reversed states where relevant. Observe disabled or consequential actions without committing real transactions.
+- Follow what changes beyond the trigger. A date tab can slide a marker, crossfade a still and stagger a list; re-sorting can move the existing rows; choosing a seat can change both a check and a price. Record trigger, affected elements, property or path, sequence, and the settled result. Include immediate state changes where no motion is visible.
+- Use a short recording or sampled frames to inspect movement. When available, read transitions or keyframes on the elements that actually move. Distinguish observed timing and easing from estimates and implementation choices. Canvas, scroll-linked and JavaScript-driven motion may require visual sampling.
+- Keep a compact mapping from each reference component to its local counterpart or mark it reference-only. For screenshot-only or inaccessible references mark unknown behaviors explicitly. Implement the representative slice, then run the [intermediate-frame checks](automated-checks.md#sample-intermediate-frames) for the remaining distinct behaviors.
+
 ## Prototype the defining interaction
 
 1. Inspect the relevant moment in a live reference when accessible. Describe the visitor's input, the visible response and what they can do next. Mark behavior inferred from stills, video or inaccessible pages. For several references, give each a specific role such as composition, material treatment or navigation. Resolve conflicts using the user's primary task.
