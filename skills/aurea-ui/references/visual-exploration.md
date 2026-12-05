@@ -49,6 +49,15 @@ Record the smallest useful set of decisions:
 
 Use [direction controls](visual-direction-controls.md) for expression/motion/density and [visual assets](visual-assets.md) for asset briefs. Written decisions explain the implementation; they do not replace it.
 
+## Compare reference components
+
+Start at the live page inside a gallery. Identify the scope the user wants to reproduce or borrow. Walk the entire relevant flow, including below the fold. Inventory static components (heading, body copy, cards, imagery, navigation, footer) alongside controls. Group repeated instances only when their appearance, state behavior and responsive treatment match.
+
+1. Match the reference and local viewport in CSS pixels, content state, theme and zoom. Wait for fonts and media to settle. Compare desktop and mobile plus the exact reported viewport or an intermediate breakpoint where layout changes. Inspect the rendered text and image crop as well as the containing box.
+2. For each type or variant, read the computed font family and verify the loaded face; compare size, weight, line height, tracking and wrapping. Measure width/height, padding, gaps, alignment, corner radii, border width/color, background and each shadow layer. Include child elements that give the component its character, such as a thumb, unit label, inset ring or icon. Recheck hover, focus, pressed, selected and disabled appearances where they exist.
+3. Pair each component with its local counterpart. A compact working row can hold component/state, viewport, reference and local measurements, visible difference, motion evidence and retest result. Use a matched screenshot or crop to interpret a numerical difference. A reference supplied for inspiration can keep its interaction or proportions while using the project's own type, colors and imagery; record intentional differences.
+4. Correct shared styles and breakpoints before per-component exceptions. Re-render in the same conditions, remeasure the changed variants and inspect neighboring content for side effects. For interactive components, continue through the motion pass below, including intermediate frames at both widths. Report remaining mismatches or inaccessible states and distinguish device emulation from physical-device testing.
+
 ## Inspect component motion
 
 Open the public live experience, including its embedded preview if the link opens a gallery. Inventory the distinct interactive component types in the requested page or flow. Group repeated controls with the same behavior; separate variants when their responses differ. Identify which reference features belong in the requested build.

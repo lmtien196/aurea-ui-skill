@@ -17,6 +17,10 @@ Inspect existing scripts, test runner, component library and browser tools. Reus
 | Motion/accessibility | Reduced-motion emulation and actual interaction | Static images cannot prove smoothness, timing or performance on real mobile hardware |
 | Asset and layout instability | Image loading/failure, reserved dimensions, existing performance tooling | Report actual observations/measurements; avoid fabricated performance scores |
 
+## Verify a reference comparison
+
+Use the [component comparison workflow](visual-exploration.md#compare-reference-components) to pair the same semantic component, variant and state in both builds. Reuse the project's browser tools to capture bounding boxes and computed styles after fonts load. For example, measure a CTA's height, horizontal padding, radius and label metrics; check its parent gap and line wrapping if those numbers match but it still looks different. Compare desktop and phone results independently. Verify each corrected difference with a second measurement or matched rendered crop, then exercise the real input and sample its transition.
+
 ## Sample intermediate frames
 
 For each distinct implemented motion taken from a reference, exercise the real control at desktop and mobile widths with normal motion enabled. Use mouse or keyboard on desktop and touch for the mobile equivalent. Note hover-only behavior and any intentional mobile substitutions.
