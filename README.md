@@ -36,7 +36,7 @@ Bash / Zsh
 npx --yes --allow-remote=root "https://codeload.github.com/lmtien196/aurea-ui-skill/tar.gz/$(git ls-remote --exit-code https://github.com/lmtien196/aurea-ui-skill.git refs/heads/main | cut -f1)"
 ```
 
-This installs Aurea and 40 companion skills for your user, including Stageshow, dimensional drawing, Oil, Emil, Hallmark, [Unslop (Damir Sokolovsky)](https://github.com/heydamir/unslop), Taste, Impeccable, design.how and the two Three.js specialists. It checks both the shared agent and Codex personal skill directories, preserves existing installations, and places missing skills in `~/.agents/skills`. If interrupted, run the same command again. Start a new Codex chat and invoke `$aurea-ui`. Libraries such as Astryx and Canvas UI are selected per project. 21st.dev is an optional component source. Aurea can retrieve components through an authenticated MCP connection or work from a public link or pasted code.
+This installs Aurea and 41 companion skills for your user, including Stageshow, dimensional drawing, Oil, Emil, [Animate UI](https://github.com/imskyleen/animate-ui), Hallmark, [Unslop (Damir Sokolovsky)](https://github.com/heydamir/unslop), Taste, Impeccable, design.how and the two Three.js specialists. It checks both the shared agent and Codex personal skill directories, preserves existing installations, and places missing skills in `~/.agents/skills`. If interrupted, run the same command again. Start a new Codex chat and invoke `$aurea-ui`. Libraries such as Astryx and Canvas UI are selected per project. 21st.dev is an optional component source. Aurea can retrieve components through an authenticated MCP connection or work from a public link or pasted code.
 
 ### Update the suite and keep local edits
 

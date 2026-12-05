@@ -5,7 +5,8 @@ Choose one installed helper per outcome. Read that entry point and use it throug
 | What the user wants | Lead |
 | --- | --- |
 | Tune an existing live transition, press response or reversal by observing it in the browser | `oil-motion-effect`. Exercise the control, including rapid input. A click-triggered drawer that snaps when closed is a typical case. |
-| Build a new web animation for a single state change | `animate`. Verify entry, interruption and exit. |
+| Add motion to a React or Vue web component or icon, including shadcn and shadcn-vue | `animate-ui`. Inspect the component stack and use the matching recipe. Scope any codemod to the requested components. Keep the existing keyboard and focus behavior, test interrupted transitions and reduced motion. Animate UI-specific setup, migration or an explicitly requested Animate UI rules audit also belongs here. |
+| Build a bespoke web animation for a single state change outside the React/Vue component route | `animate`. Verify entry, interruption and exit. |
 | Coordinate several moving parts, their sequence or stagger | `choreograph`. Check the handoff between elements. |
 | Fix drag tracking, momentum, release or snap points on the web | `gestures`. Follow the pointer through drag, release and re-grab. |
 | Diagnose web frame drops or main-thread stalls | `animation-performance`. Reproduce and measure before and after under comparable conditions. |
@@ -17,6 +18,8 @@ Choose one installed helper per outcome. Read that entry point and use it throug
 | Stress a component with worst-case content | `break-ui`. Exercise empty, long or unusual data and report the concrete layout failures. |
 | Diagnose Sonner configuration or toast lifecycle | `ask-sonner`. Reproduce the library issue. |
 | Write or review Swift implementation | `write-swift` for the Swift work. |
+
+For a React drawer, adding its first open/close motion selects `animate-ui`. Tuning an existing awkward reversal selects `oil-motion-effect`. A dropped-frame report selects `animation-performance`, and a drag-release bug selects `gestures`, regardless of the component library. React Native stays with `animate-expo`. Keep the same lead for verification.
 
 ## Explicit invocation
 

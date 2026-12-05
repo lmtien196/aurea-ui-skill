@@ -25,6 +25,7 @@ const groups = [
   { repo: 'benjitaylor/skills', rev: '299140fafd08df55a9c234e610c3f64af3f45531', files: { stageshow: 'stageshow' } },
   { repo: 'enesozturk/dimensional-drawing', rev: '5c457437c8c83524308aad3b7443e81adcc13153', files: paths(['dimensional-drawing', 'dimensional-drawing-motion']) },
   { repo: 'oil-oil/oil-ui', rev: 'f0febcebb4cefc11069c53bc895c11cb75960f5d', files: { 'oil-ui': '.', 'oil-motion-effect': 'skills/oil-motion-effect' } },
+  { repo: 'imskyleen/animate-ui', rev: 'a8782891b34d92d9fdfbbecfb5f3ae735d84644b', files: paths(['animate-ui']) },
   { repo: 'emilkowalski/skills', rev: 'cdc447ac47ade70daa931b5134a56f9ba0b26e95', files: paths(emil) },
   { repo: 'heydamir/unslop', rev: '8091f22aaf303843caf45528541f746b4767e3de', files: paths(['unslop']) },
   { repo: 'Nutlope/hallmark', rev: '04977e15f3dfd6ee4b74c887dac3eb52665d6c92', files: paths(['hallmark']) },
