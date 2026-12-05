@@ -42,7 +42,7 @@ Bash / Zsh
 npx --yes --allow-remote=root "https://codeload.github.com/lmtien196/aurea-ui-skill/tar.gz/$(git ls-remote --exit-code https://github.com/lmtien196/aurea-ui-skill.git refs/heads/main | cut -f1)"
 ```
 
-Lệnh cài Aurea cùng 39 skill đồng hành, gồm Stageshow, bộ bản vẽ kỹ thuật, Oil, Emil, Hallmark, Taste, Impeccable, design.how và hai skill Three.js. Trình cài kiểm tra cả thư mục skill cá nhân của Codex và thư mục dùng chung, giữ nguyên skill đã có và thêm skill còn thiếu vào `~/.agents/skills`. Nếu bị ngắt giữa chừng, chạy lại cùng lệnh. Sau đó mở chat Codex mới và gọi `$aurea-ui` ở bất kỳ workspace nào. Các thư viện như Astryx và Canvas UI được chọn riêng cho từng dự án.
+Lệnh cài Aurea cùng 39 skill đồng hành, gồm Stageshow, bộ bản vẽ kỹ thuật, Oil, Emil, Hallmark, Taste, Impeccable, design.how và hai skill Three.js. Trình cài kiểm tra cả thư mục skill cá nhân của Codex và thư mục dùng chung, giữ nguyên skill đã có và thêm skill còn thiếu vào `~/.agents/skills`. Nếu bị ngắt giữa chừng, chạy lại cùng lệnh. Sau đó mở chat Codex mới và gọi `$aurea-ui` ở bất kỳ workspace nào. Các thư viện như Astryx và Canvas UI được chọn riêng cho từng dự án. 21st.dev là nguồn component tùy chọn. Aurea có thể lấy component qua MCP đã xác thực, đọc link công khai hoặc dùng mã bạn gửi trực tiếp.
 
 ### Cập nhật cả bộ và giữ chỉnh sửa cá nhân
 
